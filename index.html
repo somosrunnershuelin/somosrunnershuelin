@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Logros 2026 — Miguel Ángel Artero</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas para exportación PNG 3x de alta resolución para camiseta -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Tipografías deportivas de alto impacto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* =====================================================================
+       MODOS VISUALES: WEB INTERACTIVA / CAMISETA NEGRO / CAMISETA BLANCO
+       ===================================================================== */
+    body.mode-web {
+      background-color: #f4f4f5;
+      color: #18181b;
+    }
+    body.mode-web .poster-card {
+      background-color: #ffffff;
+      border: 1.5px solid #e4e4e7;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
+    }
+    body.mode-web .cat-box {
+      background-color: #fafafa;
+      border: 1.5px solid #e4e4e7;
+    }
+    body.mode-web .cat-header {
+      background-color: #f4f4f5;
+      border-bottom: 1px solid #e4e4e7;
+    }
+    body.mode-web .race-item {
+      border-bottom: 1px dashed #e4e4e7;
+    }
+    body.mode-web .race-item:last-child {
+      border-bottom: none;
+    }
+    body.mode-web .circuit-pill {
+      background-color: #ffffff;
+      border: 1px solid #d4d4d8;
+      color: #27272a;
+    }
+    body.mode-web .circuit-pill.active-filter {
+      background-color: #18181b;
+      border-color: #18181b;
+      color: #ffffff;
+    }
+    body.mode-web .accent-pill {
+      background-color: #18181b;
+      color: #ffffff;
+    }
+    body.mode-web .sub-text {
+      color: #71717a;
+    }
+    body.mode-web .divider-line {
+      border-color: #e4e4e7;
+    }
+
+    /* CAMISETA NEGRO TINTA (Para estampación sobre prenda oscura) */
+    body.mode-shirt-dark {
+      background-color: #09090b;
+      color: #ffffff;
+    }
+    body.mode-shirt-dark .poster-card {
+      background-color: #000000;
+      border: 2px solid #ffffff;
+      box-shadow: none;
+    }
+    body.mode-shirt-dark .cat-box {
+      background-color: #000000;
+      border: 1.5px solid #ffffff;
+    }
+    body.mode-shirt-dark .cat-header {
+      background-color: #121215;
+      border-bottom: 1.5px solid #ffffff;
+    }
+    body.mode-shirt-dark .race-item {
+      border-bottom: 1px dashed #3f3f46;
+    }
+    body.mode-shirt-dark .race-item:last-child {
+      border-bottom: none;
+    }
+    body.mode-shirt-dark .circuit-pill {
+      background-color: #09090b;
+      border: 1px solid #71717a;
+      color: #ffffff;
+    }
+    body.mode-shirt-dark .circuit-pill.active-filter {
+      background-color: #facc15;
+      border-color: #facc15;
+      color: #000000;
+    }
+    body.mode-shirt-dark .accent-pill {
+      background-color: #facc15;
+      color: #000000;
+    }
+    body.mode-shirt-dark .sub-text {
+      color: #a1a1aa;
+    }
+    body.mode-shirt-dark .divider-line {
+      border-color: #27272a;
+    }
+
+    /* CAMISETA BLANCO PURO (Para estampación sobre prenda clara) */
+    body.mode-shirt-light {
+      background-color: #e4e4e7;
+      color: #000000;
+    }
+    body.mode-shirt-light .poster-card {
+      background-color: #ffffff;
+      border: 2.5px solid #000000;
+      box-shadow: none;
+    }
+    body.mode-shirt-light .cat-box {
+      background-color: #ffffff;
+      border: 1.5px solid #000000;
+    }
+    body.mode-shirt-light .cat-header {
+      background-color: #f4f4f5;
+      border-bottom: 1.5px solid #000000;
+    }
+    body.mode-shirt-light .race-item {
+      border-bottom: 1px dashed #a1a1aa;
+    }
+    body.mode-shirt-light .race-item:last-child {
+      border-bottom: none;
+    }
+    body.mode-shirt-light .circuit-pill {
+      background-color: #ffffff;
+      border: 1px solid #000000;
+      color: #000000;
+    }
+    body.mode-shirt-light .circuit-pill.active-filter {
+      background-color: #000000;
+      border-color: #000000;
+      color: #ffffff;
+    }
+    body.mode-shirt-light .accent-pill {
+      background-color: #000000;
+      color: #ffffff;
+    }
+    body.mode-shirt-light .sub-text {
+      color: #3f3f46;
+    }
+    body.mode-shirt-light .divider-line {
+      border-color: #d4d4d8;
+    }
+
+    /* Resaltado cuando se filtra por circuito */
+    .race-dimmed {
+      opacity: 0.25;
+    }
+
+    /* Viewport móvil sin cabecero superior, listo para Google Sites */
+    .app-viewport {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .app-viewport {
+        padding: 14px;
+        justify-content: center;
+      }
+    }
+
+    /* En vista compacta (plegada), ajusta altura para caber en 100dvh en móvil */
+    .compact-mode .poster-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .compact-mode #categories-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body class="mode-web">
+
+  <!-- =====================================================================
+       CONTENEDOR PRINCIPAL SIN CABECERO SUPERIOR (Embed Google Sites / Móvil)
+       ===================================================================== -->
+  <div id="app-shell" class="app-viewport">
+
+    <!-- TARJETA EXPORTABLE PARA CAMISETA Y WEB -->
+    <main id="poster-card" class="poster-card rounded-2xl p-2.5 sm:p-4 transition-colors duration-200">
+
+      <!-- 1. RESUMEN SUPERIOR COMPACTO -->
+      <header class="pb-2 mb-2 border-b-2 divider-line flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="font-display font-black text-2xl sm:text-3xl tracking-tight leading-none uppercase">
+              LOGROS 2026
+            </h1>
+            <span class="accent-pill font-mono-num text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-md tracking-tight">
+              <span id="stat-total-races">15</span> CARRERAS · <span id="stat-total-km">361,0</span> KM
+            </span>
+          </div>
+          <p class="sub-text font-mono-num text-[8.5px] sm:text-[9.5px] uppercase tracking-wider mt-0.5">
+            MIGUEL ÁNGEL ARTERO · TEMPORADA DIC 2025 – DIC 2026
+          </p>
+        </div>
+
+        <!-- Mini contadores por categoría -->
+        <div class="flex items-center gap-1 text-center shrink-0">
+          <div class="px-1.5 py-0.5 rounded border divider-line">
+            <span class="font-display font-black text-sm leading-none block">4</span>
+            <span class="sub-text font-mono-num text-[7.5px] block">42K</span>
+          </div>
+          <div class="px-1.5 py-0.5 rounded border divider-line">
+            <span class="font-display font-black text-sm leading-none block">5</span>
+            <span class="sub-text font-mono-num text-[7.5px] block">21K</span>
+          </div>
+          <div class="px-1.5 py-0.5 rounded border divider-line">
+            <span class="font-display font-black text-sm leading-none block">4</span>
+            <span class="sub-text font-mono-num text-[7.5px] block">TRL</span>
+          </div>
+          <div class="px-1.5 py-0.5 rounded border divider-line">
+            <span class="font-display font-black text-sm leading-none block">2</span>
+            <span class="sub-text font-mono-num text-[7.5px] block">10K</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. BANDA DE INSIGNIAS DE CIRCUITOS (Con filtro interactivo en Web) -->
+      <section aria-label="Circuitos y Desafíos" class="grid grid-cols-4 gap-1 mb-2">
+        <!-- ZURICH -->
+        <button type="button" onclick="toggleCircuitFilter('ZURICH')" data-circuit-btn="ZURICH"
+          class="circuit-pill rounded-lg p-1 flex flex-col items-center justify-center text-center transition cursor-pointer">
+          <svg class="w-4 h-4 mb-0.5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span class="font-display font-extrabold text-[9.5px] leading-none uppercase tracking-tight">5 GRANDES</span>
+          <span class="sub-text font-mono-num text-[7.5px] leading-tight">ZURICH (2/5)</span>
+        </button>
+
+        <!-- EUROPEAN CLASSICS -->
+        <button type="button" onclick="toggleCircuitFilter('EUROPEAN CLASSICS')" data-circuit-btn="EUROPEAN CLASSICS"
+          class="circuit-pill rounded-lg p-1 flex flex-col items-center justify-center text-center transition cursor-pointer">
+          <svg class="w-4 h-4 mb-0.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18M3 12h18"/>
+          </svg>
+          <span class="font-display font-extrabold text-[9.5px] leading-none uppercase tracking-tight">EUROPEAN</span>
+          <span class="sub-text font-mono-num text-[7.5px] leading-tight">CLASSICS (2/5)</span>
+        </button>
+
+        <!-- PLÁTANO DE CANARIAS -->
+        <button type="button" onclick="toggleCircuitFilter('PLÁTANO DE CANARIAS')" data-circuit-btn="PLÁTANO DE CANARIAS"
+          class="circuit-pill rounded-lg p-1 flex flex-col items-center justify-center text-center transition cursor-pointer">
+          <svg class="w-4 h-4 mb-0.5 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 17c5 3 12 1 16-7 1-2 1-4 0-5-2 4-7 7-13 6-2 0-3 3-3 6z"/>
+          </svg>
+          <span class="font-display font-extrabold text-[9.5px] leading-none uppercase tracking-tight">CIRCUITO</span>
+          <span class="sub-text font-mono-num text-[7.5px] leading-tight">PLÁTANO (2/5)</span>
+        </button>
+
+        <!-- SUPERHALFS -->
+        <button type="button" onclick="toggleCircuitFilter('SUPERHALFS')" data-circuit-btn="SUPERHALFS"
+          class="circuit-pill rounded-lg p-1 flex flex-col items-center justify-center text-center transition cursor-pointer">
+          <svg class="w-4 h-4 mb-0.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/>
+            <path d="M12 22V12M4 7l8 5 8-5"/>
+          </svg>
+          <span class="font-display font-extrabold text-[9.5px] leading-none uppercase tracking-tight">SUPERHALFS</span>
+          <span class="sub-text font-mono-num text-[7.5px] leading-tight">OBJ. 2027</span>
+        </button>
+      </section>
+
+      <!-- 3. CUATRO CUADROS DE SEPARACIÓN POR TIPO DE CARRERA -->
+      <div id="categories-container" class="space-y-2">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- 4. PIE DE ARCHIVO / PRÓXIMOS RETOS 2027 -->
+      <footer class="pt-1.5 mt-2 border-t divider-line flex items-center justify-between font-mono-num text-[8px] sm:text-[9px] sub-text uppercase tracking-wider">
+        <span>FINISHER LOG · MÁLAGA</span>
+        <span>2027: ROMA 42K · PRAGA & BERLÍN 21K</span>
+      </footer>
+
+    </main>
+
+    <!-- =====================================================================
+         BARRA FLOTANTE INFERIOR DISCRETA (No aparece en PNG ni al imprimir)
+         ===================================================================== -->
+    <nav id="floating-toolbar" aria-label="Controles de visualización y exportación"
+      class="mt-2 bg-zinc-900/95 text-white backdrop-blur-md border border-zinc-700/80 rounded-xl px-2 py-1.5 shadow-xl flex items-center justify-between gap-1 flex-wrap">
+
+      <!-- Selector de Modo: Web vs Camiseta -->
+      <div class="flex items-center bg-zinc-800 rounded-lg p-0.5 border border-zinc-700">
+        <button type="button" id="btn-web" onclick="setVisualMode('web')"
+          class="px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold bg-white text-zinc-950 transition cursor-pointer">
+          Web
+        </button>
+        <button type="button" id="btn-shirt-dark" onclick="setVisualMode('shirt-dark')"
+          class="px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold text-zinc-300 hover:text-white transition cursor-pointer">
+          Camiseta Negro
+        </button>
+        <button type="button" id="btn-shirt-light" onclick="setVisualMode('shirt-light')"
+          class="px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold text-zinc-300 hover:text-white transition cursor-pointer">
+          Camiseta Blanco
+        </button>
+      </div>
+
+      <!-- Controles de Vista (Detallada / Compacta) + Sin Fondo + PNG 3x -->
+      <div class="flex items-center gap-1 ml-auto">
+        <button type="button" id="btn-toggle-expand" onclick="toggleAllCategories()"
+          class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-[10px] font-semibold text-zinc-200 transition cursor-pointer">
+          Plegar Todo
+        </button>
+
+        <button type="button" id="btn-no-bg" onclick="toggleTransparentBg()" title="Exportar PNG sin fondo (DTF)"
+          class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-[10px] font-semibold text-zinc-300 transition cursor-pointer">
+          Sin Fondo
+        </button>
+
+        <button type="button" id="btn-download-png" onclick="exportPosterPNG()"
+          class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 text-[10px] sm:text-[11px] font-extrabold flex items-center gap-1 transition cursor-pointer shadow">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span>PNG 3x</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Toast discreto de notificación -->
+  <div id="toast-msg" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 hidden bg-zinc-900 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg border border-zinc-700">
+    Generando imagen 3x...
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS EXACTOS TEMPORADA 2026 (DICIEMBRE 2025 – DICIEMBRE 2026)
+    // =========================================================================
+    const RACE_CATEGORIES = [
+      {
+        id: 'maratones',
+        title: 'MARATONES',
+        subtitle: '42,195 KM',
+        count: 4,
+        km: '168,8 km',
+        accentClass: 'text-amber-500',
+        expanded: true,
+        races: [
+          {
+            name: 'Maratón Málaga',
+            date: '14/12/2025',
+            time: '4:01:07',
+            pace: '5:43/km',
+            mmp: false,
+            circuits: []
+          },
+          {
+            name: 'Maratón Madrid',
+            date: '26/04/2026',
+            time: '4:08:39',
+            pace: '5:54/km',
+            mmp: false,
+            circuits: ['ZURICH', 'EUROPEAN CLASSICS']
+          },
+          {
+            name: 'Maratón Lisboa',
+            date: '10/10/2026',
+            time: '4:12:54',
+            pace: '6:00/km',
+            mmp: false,
+            circuits: ['EUROPEAN CLASSICS']
+          },
+          {
+            name: 'Maratón Valencia',
+            date: '06/12/2026',
+            time: '3:50:28',
+            pace: '5:28/km',
+            mmp: true,
+            circuits: ['ZURICH']
+          }
+        ]
+      },
+      {
+        id: 'medias',
+        title: 'MEDIAS MARATONES',
+        subtitle: '21,097 KM',
+        count: 5,
+        km: '104,5 km',
+        accentClass: 'text-sky-500',
+        expanded: true,
+        races: [
+          {
+            name: 'Media Maratón Sevilla',
+            date: '25/01/2026',
+            time: '2:04:35',
+            pace: '5:54/km',
+            mmp: false,
+            circuits: ['PLÁTANO DE CANARIAS']
+          },
+          {
+            name: 'Media Maratón Málaga',
+            date: '15/03/2026',
+            time: '1:44:26',
+            pace: '4:57/km',
+            mmp: true,
+            circuits: []
+          },
+          {
+            name: 'B/SS Behobia-San Sebastián 20,15K',
+            date: '08/11/2026',
+            time: '1:59:07',
+            pace: '5:55/km',
+            mmp: false,
+            circuits: ['PLÁTANO DE CANARIAS']
+          },
+          {
+            name: 'Media Maratón Milán',
+            date: '22/11/2026',
+            time: '1:58:32',
+            pace: '5:37/km',
+            mmp: false,
+            circuits: []
+          },
+          {
+            name: 'Media Maratón Córdoba',
+            date: '13/12/2026',
+            time: '1:53:37',
+            pace: '5:23/km',
+            mmp: false,
+            circuits: []
+          }
+        ]
+      },
+      {
+        id: 'trails',
+        title: 'TRAILS',
+        subtitle: 'MONTAÑA Y MIXTO',
+        count: 4,
+        km: '67,0 km',
+        accentClass: 'text-emerald-500',
+        expanded: true,
+        races: [
+          {
+            name: 'JJP Sherry Marathon 23K',
+            date: '03/05/2026',
+            time: '2:43:10',
+            pace: '7:06/km',
+            mmp: false,
+            circuits: []
+          },
+          {
+            name: 'Trail Alhaurín Grande 14K',
+            date: '01/08/2026',
+            time: 'Finalizada',
+            pace: '',
+            mmp: false,
+            circuits: []
+          },
+          {
+            name: 'Trail Jábega 17K',
+            date: '01/08/2026',
+            time: 'Finalizada',
+            pace: '',
+            mmp: false,
+            circuits: []
+          },
+          {
+            name: 'Trail San Antón 13K',
+            date: '28/08/2026',
+            time: 'Finalizada',
+            pace: '',
+            mmp: false,
+            circuits: []
+          }
+        ]
+      },
+      {
+        id: 'otras',
+        title: 'OTRAS',
+        subtitle: '10K POPULARES',
+        count: 2,
+        km: '20,0 km',
+        accentClass: 'text-violet-500',
+        expanded: true,
+        races: [
+          {
+            name: 'Ponle Freno 10K',
+            date: '05/06/2026',
+            time: '1:12:32',
+            pace: '7:15/km',
+            mmp: false,
+            circuits: []
+          },
+          {
+            name: 'Corte Inglés 10K',
+            date: '25/10/2026',
+            time: 'Finalizada',
+            pace: '',
+            mmp: false,
+            circuits: []
+          }
+        ]
+      }
+    ];
+
+    // Estado de la interfaz
+    let currentVisualMode = 'web';
+    let transparentBg = false;
+    let activeCircuitFilter = null;
+
+    // =========================================================================
+    // RENDERIZADO DE LOS 4 CUADROS DE SEPARACIÓN
+    // =========================================================================
+    function renderCategories() {
+      const container = document.getElementById('categories-container');
+      const allCollapsed = RACE_CATEGORIES.every(c => !c.expanded);
+
+      // Activar clase compact-mode si todos están plegados para ajustar a 100dvh en móvil
+      const appShell = document.getElementById('app-shell');
+      if (allCollapsed) {
+        appShell.classList.add('compact-mode');
+      } else {
+        appShell.classList.remove('compact-mode');
+      }
+
+      // Actualizar texto del botón Plegar/Desplegar Todo
+      const btnToggleExpand = document.getElementById('btn-toggle-expand');
+      if (btnToggleExpand) {
+        btnToggleExpand.textContent = allCollapsed ? 'Abrir Todo' : 'Plegar Todo';
+      }
+
+      container.innerHTML = RACE_CATEGORIES.map(cat => {
+        const racesHtml = cat.races.map(race => {
+          const isDimmed = activeCircuitFilter && !race.circuits.includes(activeCircuitFilter);
+          const circuitBadges = race.circuits.map(c => getCircuitBadgeHTML(c)).join('');
+          const mmpBadge = race.mmp
+            ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[8.5px] font-mono-num font-bold bg-amber-400 text-zinc-950 uppercase tracking-tight">MMP</span>`
+            : '';
+
+          return `
+            <div class="race-item py-1.5 px-2.5 flex items-center justify-between gap-2 transition-opacity ${isDimmed ? 'race-dimmed' : ''}">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-semibold text-[11.5px] sm:text-xs leading-tight">${race.name}</span>
+                  ${mmpBadge}
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                  <span class="sub-text font-mono-num text-[9px]">${race.date}</span>
+                  ${circuitBadges}
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="font-mono-num font-bold text-[11.5px] sm:text-xs block leading-tight">${race.time}</span>
+                ${race.pace ? `<span class="sub-text font-mono-num text-[9px] block leading-tight">${race.pace}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Resumen compacto cuando el cuadro está plegado
+        const collapsedSummary = !cat.expanded
+          ? `<div class="px-2.5 py-1.5 flex items-center justify-between text-[10px] sub-text font-mono-num">
+              <span class="truncate pr-2">${cat.races.map(r => r.name.replace('Media Maratón ', 'MM ').replace('Maratón ', '')).join(' · ')}</span>
+              <span class="shrink-0 font-bold">${cat.km}</span>
+             </div>`
+          : '';
+
+        return `
+          <section class="cat-box rounded-xl overflow-hidden transition-all">
+            <button type="button" onclick="toggleSingleCategory('${cat.id}')"
+              class="cat-header w-full px-2.5 py-1.5 flex items-center justify-between text-left cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-black text-sm sm:text-base tracking-wide uppercase leading-none ${cat.accentClass}">
+                  ${cat.title}
+                </span>
+                <span class="accent-pill font-mono-num text-[9.5px] font-bold px-1.5 py-0.5 rounded leading-none">
+                  ${cat.count}
+                </span>
+                <span class="sub-text font-mono-num text-[8.5px] uppercase hidden xs:inline">
+                  ${cat.subtitle}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="sub-text font-mono-num text-[9.5px] font-semibold">${cat.km}</span>
+                <svg class="w-3.5 h-3.5 sub-text transition-transform duration-200 ${cat.expanded ? 'rotate-180' : ''}"
+                  fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </button>
+            ${cat.expanded ? `<div class="divide-y-0">${racesHtml}</div>` : collapsedSummary}
+          </section>
+        `;
+      }).join('');
+    }
+
+    // Genera la etiqueta/insignia visual del circuito dentro de cada carrera
+    function getCircuitBadgeHTML(circuitName) {
+      if (circuitName === 'ZURICH') {
+        return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[8px] font-mono-num font-bold border border-sky-500/50 text-sky-600 dark:text-sky-400 bg-sky-500/10">★ ZURICH</span>`;
+      }
+      if (circuitName === 'EUROPEAN CLASSICS') {
+        return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[8px] font-mono-num font-bold border border-amber-500/50 text-amber-600 dark:text-amber-400 bg-amber-500/10">✦ EUROPEAN CLASSICS</span>`;
+      }
+      if (circuitName === 'PLÁTANO DE CANARIAS') {
+        return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[8px] font-mono-num font-bold border border-yellow-500/60 text-yellow-700 dark:text-yellow-300 bg-yellow-400/15">🍌 PLÁTANO CANARIAS</span>`;
+      }
+      return `<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[8px] font-mono-num font-bold border divider-line">${circuitName}</span>`;
+    }
+
+    // =========================================================================
+    // INTERACCIONES DE PLEGADO, FILTROS Y CAMBIO DE MODO
+    // =========================================================================
+    function toggleSingleCategory(id) {
+      const target = RACE_CATEGORIES.find(c => c.id === id);
+      if (target) {
+        target.expanded = !target.expanded;
+        renderCategories();
+      }
+    }
+
+    function toggleAllCategories() {
+      const anyExpanded = RACE_CATEGORIES.some(c => c.expanded);
+      RACE_CATEGORIES.forEach(c => c.expanded = !anyExpanded);
+      renderCategories();
+    }
+
+    function toggleCircuitFilter(circuitName) {
+      if (activeCircuitFilter === circuitName) {
+        activeCircuitFilter = null;
+      } else {
+        activeCircuitFilter = circuitName;
+        // Asegurar que los cuadros estén abiertos al filtrar para ver las carreras resaltadas
+        RACE_CATEGORIES.forEach(c => c.expanded = true);
+      }
+
+      document.querySelectorAll('[data-circuit-btn]').forEach(btn => {
+        if (btn.getAttribute('data-circuit-btn') === activeCircuitFilter) {
+          btn.classList.add('active-filter');
+        } else {
+          btn.classList.remove('active-filter');
+        }
+      });
+
+      renderCategories();
+    }
+
+    function setVisualMode(mode) {
+      currentVisualMode = mode;
+      document.body.classList.remove('mode-web', 'mode-shirt-dark', 'mode-shirt-light');
+      document.body.classList.add(`mode-${mode}`);
+
+      // Actualizar estado visual de los botones de modo
+      const modeButtons = {
+        'web': document.getElementById('btn-web'),
+        'shirt-dark': document.getElementById('btn-shirt-dark'),
+        'shirt-light': document.getElementById('btn-shirt-light')
+      };
+
+      Object.entries(modeButtons).forEach(([key, btn]) => {
+        if (key === mode) {
+          btn.className = 'px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold bg-white text-zinc-950 transition cursor-pointer';
+        } else {
+          btn.className = 'px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold text-zinc-300 hover:text-white transition cursor-pointer';
+        }
+      });
+
+      applyTransparentPreview();
+    }
+
+    function toggleTransparentBg() {
+      transparentBg = !transparentBg;
+      const btn = document.getElementById('btn-no-bg');
+      if (transparentBg) {
+        btn.classList.add('bg-emerald-500', 'text-zinc-950', 'border-emerald-400');
+        btn.classList.remove('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+      } else {
+        btn.classList.remove('bg-emerald-500', 'text-zinc-950', 'border-emerald-400');
+        btn.classList.add('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+      }
+      applyTransparentPreview();
+    }
+
+    function applyTransparentPreview() {
+      const card = document.getElementById('poster-card');
+      if (transparentBg) {
+        card.style.backgroundColor = 'transparent';
+        card.style.backgroundImage = 'radial-gradient(rgba(128,128,128,0.22) 1px, transparent 0)';
+        card.style.backgroundSize = '10px 10px';
+      } else {
+        card.style.backgroundColor = '';
+        card.style.backgroundImage = '';
+        card.style.backgroundSize = '';
+      }
+    }
+
+    // =========================================================================
+    // EXPORTACIÓN PNG 3X DE ALTA RESOLUCIÓN PARA ESTAMPAR EN CAMISETA
+    // =========================================================================
+    function showToast(text) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    async function exportPosterPNG() {
+      const card = document.getElementById('poster-card');
+      const btn = document.getElementById('btn-download-png');
+
+      if (typeof html2canvas === 'undefined') {
+        showToast('Error al cargar el generador PNG');
+        return;
+      }
+
+      showToast('Generando PNG 3x para camiseta...');
+      btn.disabled = true;
+
+      // Limpiar temporalmente la rejilla visual si está en modo Sin Fondo
+      const prevBgImage = card.style.backgroundImage;
+      const prevBgColor = card.style.backgroundColor;
+      if (transparentBg) {
+        card.style.backgroundImage = 'none';
+        card.style.backgroundColor = 'transparent';
+      }
+
+      try {
+        const canvas = await html2canvas(card, {
+          scale: 3,
+          useCORS: true,
+          backgroundColor: transparentBg ? null : (currentVisualMode === 'shirt-dark' ? '#000000' : '#ffffff'),
+          logging: false
+        });
+
+        const link = document.createElement('a');
+        const viewSuffix = RACE_CATEGORIES.every(c => !c.expanded) ? 'compacto' : 'detallado';
+        const modeSuffix = transparentBg ? 'sin-fondo' : currentVisualMode;
+        link.download = `Logros-2026-MiguelAngel-${modeSuffix}-${viewSuffix}-3x.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        showToast('¡PNG 3x descargado listo para estampar!');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo exportar la imagen');
+      } finally {
+        card.style.backgroundImage = prevBgImage;
+        card.style.backgroundColor = prevBgColor;
+        btn.disabled = false;
+      }
+    }
+
+    // Inicializar al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+    });
+  </script>
+</body>
+</html>
